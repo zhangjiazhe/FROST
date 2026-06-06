@@ -1,0 +1,12 @@
+feature,feature_index,x_adj_nonzero_count,x_adj_nonzero_ratio,y_adj_nonzero_count,y_adj_nonzero_ratio,active_in_x_adj,active_in_y_adj
+E1,0,2376423,0.04264285757351641,1195021,0.04288723876209004,True,True
+E2,1,1381252,0.024785373777789006,693921,0.024903625634217545,True,True
+E3,2,0,0.0,0,0.0,False,False
+E4,3,0,0.0,0,0.0,False,False
+E5,4,0,0.0,0,0.0,False,False
+E6,5,0,0.0,0,0.0,False,False
+E7,6,0,0.0,0,0.0,False,False
+E8,7,0,0.0,0,0.0,False,False
+E9,8,0,0.0,0,0.0,False,False
+E10,9,0,0.0,0,0.0,False,False
+E11,10,0,0.0,0,0.0,False,False

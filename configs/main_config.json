@@ -1,0 +1,51 @@
+{
+  "model": "FROST",
+  "variant": "C0_current",
+  "decision_date": "2026-06-05",
+  "dataset": {
+    "name": "TH_IPVFP",
+    "num_nodes": 82,
+    "dynamic_edge_features": 11,
+    "data_dir": "data/TH"
+  },
+  "model_args": {
+    "seq_x": 14,
+    "seq_y": 7,
+    "num_nodes": 82,
+    "dyn_dim": 11,
+    "embedding_dim": 32,
+    "nhid": 32,
+    "k": 32
+  },
+  "training_args": {
+    "alpha": 10000.0,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 300,
+    "patience": 30,
+    "warmup_epochs": 10,
+    "scheduler": "LinearLR warmup + CosineAnnealingLR",
+    "seeds": [42, 123, 2026, 0, 999]
+  },
+  "evaluation_args": {
+    "batch_size": 1024,
+    "latency_runs": 500
+  },
+  "module_settings": {
+    "HFR": {
+      "reducer": "conv",
+      "normalization": "sample_min_max",
+      "stop_gradient_output": true
+    },
+    "SGEF": {
+      "keep_eigenvector_0": true,
+      "self_loop": true,
+      "spectral_projection": false
+    },
+    "static_support": {
+      "activation": "relu"
+    }
+  },
+  "selection_reason": "C0_current(alpha=10000) is retained as the official main configuration because it gives the most balanced MAE, RMSE, MAPE, and IDMAPE behavior. The alpha=5000 candidate slightly improved MAE/IDMAPE in the final five-seed configuration search but substantially worsened MAPE."
+}

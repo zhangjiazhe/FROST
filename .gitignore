@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Runtime outputs
+logs/
+candidate_runs/
+archive/
+*.pth
+!models/checkpoints/
+!models/checkpoints/README.md
+!models/checkpoints/FROST_Main_seed*.pth
+*.pt
+*.ckpt
+
+# Processed data: keep local unless redistribution is permitted.
+data/
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
