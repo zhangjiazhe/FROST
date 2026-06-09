@@ -9,8 +9,10 @@
 
 set -euo pipefail
 
-source /home/codexagent/anaconda3/etc/profile.d/conda.sh
-conda activate moe_pci_env
+if [[ -n "${CONDA_SH:-}" ]]; then
+  source "$CONDA_SH"
+  conda activate "${FROST_CONDA_ENV:-frost}"
+fi
 
 cd "$SLURM_SUBMIT_DIR"
 python run_frost_5seeds.py

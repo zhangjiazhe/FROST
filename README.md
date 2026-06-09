@@ -44,20 +44,13 @@ FROST_Main_seed999.pth
 
 ## Environment
 
-On the Pro6000 server:
-
-```bash
-source /home/codexagent/anaconda3/etc/profile.d/conda.sh
-conda activate moe_pci_env
-```
-
-`ttg_env` uses a PyTorch build that does not support RTX PRO 6000 Blackwell `sm_120`, so GPU training should use `moe_pci_env`.
-
-For a new environment, install the core dependencies:
+Create or activate a Python environment with PyTorch support, then install the core dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+For GPU training, install a PyTorch build that matches your CUDA driver and GPU architecture.
 
 ## Data Layout
 
@@ -126,6 +119,4 @@ HFR parameters are included in total parameter counts because they are stored mo
 
 - Main configuration file: `configs/main_config.json`
 - Main checkpoints: `models/checkpoints/FROST_Main_seed*.pth`
-- Configuration decision record: `docs/configuration_decision.md`
-- GitHub upload guidance: `GITHUB_UPLOAD_GUIDE.md`
 - Runtime logs, caches, archived exploratory runs, and processed data are excluded by `.gitignore` by default. The official five main checkpoints are explicitly allowed for upload.
