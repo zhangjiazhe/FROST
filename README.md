@@ -1,6 +1,6 @@
-# FROST
+# FReSCo
 
-FROST (Frozen Spectral Topology) is a lightweight spectral-trend network for inbound parcel volume forecasting on dynamic logistics operational networks.
+FReSCo (Frozen Residual Spectral Coordinates) is a lightweight spectral-trend network for inbound parcel volume forecasting on dynamic logistics operational networks.
 
 ## Main Configuration
 
@@ -30,16 +30,16 @@ The stored five-seed main result is:
 | MAPE | 0.228381 | 0.001867 |
 | IDMAPE | 0.149012 | 0.001014 |
 
-The aggregate JSON is available at `results/frost_aggregated_final.json`.
+The aggregate JSON is available at `results/fresco_aggregated_final.json`.
 
 The five trained main checkpoints are included under `models/checkpoints/`:
 
 ```text
-FROST_Main_seed42.pth
-FROST_Main_seed123.pth
-FROST_Main_seed2026.pth
-FROST_Main_seed0.pth
-FROST_Main_seed999.pth
+FReSCo_Main_seed42.pth
+FReSCo_Main_seed123.pth
+FReSCo_Main_seed2026.pth
+FReSCo_Main_seed0.pth
+FReSCo_Main_seed999.pth
 ```
 
 ## Environment
@@ -57,7 +57,7 @@ For GPU training, install a PyTorch build that matches your CUDA driver and GPU 
 Expected layout:
 
 ```text
-FROST/
+FReSCo/
   data/TH/
     train.npz
     val.npz
@@ -72,7 +72,7 @@ The processed data are loaded into CPU memory first. Training and evaluation the
 ```bash
 python train.py \
   --data ./data/TH \
-  --expid FROST_Main \
+  --expid FReSCo_Main \
   --seed 42 \
   --embedding_dim 32 \
   --k 32 \
@@ -88,8 +88,8 @@ python train.py \
 ```bash
 python test.py \
   --data_dir ./data/TH \
-  --model_path ./models/checkpoints/FROST_Main_seed42.pth \
-  --out_file ./results/frost_eval_seed42.json \
+  --model_path ./models/checkpoints/FReSCo_Main_seed42.pth \
+  --out_file ./results/fresco_eval_seed42.json \
   --embedding_dim 32 \
   --k 32 \
   --nhid 32 \
@@ -99,7 +99,7 @@ python test.py \
 ## Run Five Seeds on Two GPUs
 
 ```bash
-python run_frost_5seeds.py
+python run_fresco_5seeds.py
 ```
 
 The runner splits work across two GPUs:
@@ -109,7 +109,7 @@ The runner splits work across two GPUs:
 | 0 | `42`, `123`, `2026` |
 | 1 | `0`, `999` |
 
-Per-seed JSON files are written to `results/frost_eval_seed*.json`; the aggregate report is written to `results/frost_aggregated_final.json`.
+Per-seed JSON files are written to `results/fresco_eval_seed*.json`; the aggregate report is written to `results/fresco_aggregated_final.json`.
 
 ## Parameter Counting Note
 
@@ -118,5 +118,5 @@ HFR parameters are included in total parameter counts because they are stored mo
 ## Repository Notes
 
 - Main configuration file: `configs/main_config.json`
-- Main checkpoints: `models/checkpoints/FROST_Main_seed*.pth`
+- Main checkpoints: `models/checkpoints/FReSCo_Main_seed*.pth`
 - Runtime logs, caches, archived exploratory runs, and processed data are excluded by `.gitignore` by default. The official five main checkpoints are explicitly allowed for upload.

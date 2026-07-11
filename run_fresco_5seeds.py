@@ -30,7 +30,7 @@ TRAIN_ARGS = [
     "--data",
     "./data/TH",
     "--expid",
-    os.environ.get("FROST_EXPID", "FROST_Main"),
+    os.environ.get("FRESCO_EXPID", "FReSCo_Main"),
     "--batch_size",
     "128",
     "--epochs",
@@ -69,19 +69,19 @@ def run_command(command, env, log_path):
 def run_worker(gpu_id, seeds):
     env = os.environ.copy()
     env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
-    log_dir = os.environ.get("FROST_LOG_DIR", "logs")
-    checkpoint_dir = os.environ.get("FROST_CHECKPOINT_DIR", "models/checkpoints")
-    result_dir = os.environ.get("FROST_RESULT_DIR", "results")
+    log_dir = os.environ.get("FRESCO_LOG_DIR", "logs")
+    checkpoint_dir = os.environ.get("FRESCO_CHECKPOINT_DIR", "models/checkpoints")
+    result_dir = os.environ.get("FRESCO_RESULT_DIR", "results")
     os.makedirs(log_dir, exist_ok=True)
     os.makedirs(checkpoint_dir, exist_ok=True)
     os.makedirs(result_dir, exist_ok=True)
 
     for seed in seeds:
-        expid = os.environ.get("FROST_EXPID", "FROST_Main")
-        train_log = os.path.join(log_dir, f"frost_gpu{gpu_id}_seed{seed}_train.log")
-        test_log = os.path.join(log_dir, f"frost_gpu{gpu_id}_seed{seed}_test.log")
+        expid = os.environ.get("FRESCO_EXPID", "FReSCo_Main")
+        train_log = os.path.join(log_dir, f"fresco_gpu{gpu_id}_seed{seed}_train.log")
+        test_log = os.path.join(log_dir, f"fresco_gpu{gpu_id}_seed{seed}_test.log")
         checkpoint = os.path.join(checkpoint_dir, f"{expid}_seed{seed}.pth")
-        result = os.path.join(result_dir, f"frost_eval_seed{seed}.json")
+        result = os.path.join(result_dir, f"fresco_eval_seed{seed}.json")
 
         train_cmd = [
             sys.executable,
@@ -137,7 +137,7 @@ def main():
     if failed:
         raise RuntimeError(f"Worker failures: {failed}")
 
-    result_dir = os.environ.get("FROST_RESULT_DIR", "results")
+    result_dir = os.environ.get("FRESCO_RESULT_DIR", "results")
     subprocess.check_call([sys.executable, "scripts/aggregate_results.py", result_dir])
     print(f"All seeds finished in {(time.time() - start) / 60:.2f} minutes.", flush=True)
 

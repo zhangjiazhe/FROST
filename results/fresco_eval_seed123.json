@@ -1,5 +1,5 @@
 {
-    "FROST": {
+  "FReSCo": {
         "Config": {
             "embedding_dim": 32,
             "k": 32,

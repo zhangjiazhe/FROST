@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=FROST_IPVFP
-#SBATCH --output=logs/frost_main_%j.out
-#SBATCH --error=logs/frost_main_%j.err
+#SBATCH --job-name=FReSCo_IPVFP
+#SBATCH --output=logs/fresco_main_%j.out
+#SBATCH --error=logs/fresco_main_%j.err
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:2
@@ -11,8 +11,8 @@ set -euo pipefail
 
 if [[ -n "${CONDA_SH:-}" ]]; then
   source "$CONDA_SH"
-  conda activate "${FROST_CONDA_ENV:-frost}"
+  conda activate "${FRESCO_CONDA_ENV:-fresco}"
 fi
 
 cd "$SLURM_SUBMIT_DIR"
-python run_frost_5seeds.py
+python run_fresco_5seeds.py

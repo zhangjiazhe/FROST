@@ -1,5 +1,5 @@
 {
-  "model": "FROST",
+  "model": "FReSCo",
   "variant": "C0_current",
   "decision_date": "2026-06-05",
   "dataset": {

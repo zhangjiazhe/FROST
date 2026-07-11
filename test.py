@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 import utils.data_loader as data_loader
-from models.frost import FROST
+from models.fresco import FReSCo
 from utils.metrics import calculate_all_metrics
 
 
@@ -82,7 +82,7 @@ def main():
     parser.add_argument("--device", type=str, default="cuda")
     parser.add_argument("--model_path", type=str, required=True)
     parser.add_argument("--data_dir", type=str, default="data/TH")
-    parser.add_argument("--out_file", type=str, default="./results/frost_eval.json")
+    parser.add_argument("--out_file", type=str, default="./results/fresco_eval.json")
 
     parser.add_argument("--seq_x", type=int, default=14)
     parser.add_argument("--seq_y", type=int, default=7)
@@ -112,7 +112,7 @@ def main():
         static_adj_path = os.path.join(args.data_dir, "dtw_weighted_TH_adj.npy")
     supports = [torch.tensor(np.load(static_adj_path), dtype=torch.float32, device=device)]
 
-    model = FROST(
+    model = FReSCo(
         num_nodes=args.num_nodes,
         dyn_dim=args.dyn_dim,
         seq_x=args.seq_x,
@@ -154,7 +154,7 @@ def main():
         print(f"Horizon {t + 1} - MAE: {per_horizon_metrics[f'Horizon_{t + 1}']['MAE']:.4f}", flush=True)
 
     report = {
-        "FROST": {
+        "FReSCo": {
             "Config": {
                 "embedding_dim": args.embedding_dim,
                 "k": args.k,

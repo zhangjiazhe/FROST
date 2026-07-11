@@ -1,4 +1,4 @@
-# models/frost.py
+# models/fresco.py
 import math
 
 import torch
@@ -26,7 +26,7 @@ class HFR_Module(nn.Module):
         min_val = reduced_adj.amin(dim=(2, 3), keepdim=True)
         max_val = reduced_adj.amax(dim=(2, 3), keepdim=True)
         denominator = torch.clamp(max_val - min_val, min=1e-4)
-        # FROST treats compressed dynamic edges as a frozen topology prior.
+        # FReSCo treats compressed dynamic edges as a frozen topology prior.
         # Detaching here makes the H1 stop-gradient behavior explicit instead
         # of relying only on the downstream spectral detach in SGEF.
         return ((reduced_adj - min_val) / denominator).detach()
@@ -42,7 +42,7 @@ class SGEF_Module(nn.Module):
         self.spectral_dim = min(spectral_dim, num_nodes)
         if self.spectral_dim != embedding_dim:
             raise ValueError(
-                "The no-spectral-projection FROST update requires k/spectral_dim "
+                "The no-spectral-projection FReSCo update requires k/spectral_dim "
                 "to match embedding_dim."
             )
         self.spectral_proj = nn.Identity()
@@ -53,7 +53,7 @@ class SGEF_Module(nn.Module):
         return torch.maximum(adj, adj.transpose(-1, -2))
 
     def _get_spectral_basis(self, adj_sym):
-        # Keep the SADGN/FROST behavior that produced the stronger results:
+        # Keep the SADGN/FReSCo behavior that produced the stronger results:
         # cut the graph-gradient path, add self loops, and keep eigenvector 0.
         adj_sym = adj_sym.detach()
         n = adj_sym.size(-1)
@@ -116,8 +116,8 @@ class DualPathDecoder(nn.Module):
         return self.trend_linear(history) + self.res_mlp(history + graph_feature)
 
 
-class FROST(nn.Module):
-    """Frozen Spectral Topology network for IPVFP forecasting."""
+class FReSCo(nn.Module):
+    """Frozen Residual Spectral Coordinates network for IPVFP forecasting."""
 
     def __init__(
         self,

@@ -10,7 +10,7 @@ import torch.optim as optim
 from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
 
 import utils.data_loader as data_loader
-from models.frost import FROST
+from models.fresco import FReSCo
 from utils.metrics import masked_mae, masked_mape
 
 
@@ -34,12 +34,12 @@ def configure_torch():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FROST native training orchestrator")
+    parser = argparse.ArgumentParser(description="FReSCo native training orchestrator")
 
     parser.add_argument("--device", type=str, default="cuda", help="Device")
     parser.add_argument("--data", type=str, default="data/TH", help="Dataset directory")
     parser.add_argument("--save_dir", type=str, default="./models/checkpoints/", help="Checkpoint directory")
-    parser.add_argument("--expid", type=str, default="FROST_Main", help="Experiment id")
+    parser.add_argument("--expid", type=str, default="FReSCo_Main", help="Experiment id")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
 
     parser.add_argument("--num_nodes", type=int, default=82)
@@ -95,7 +95,7 @@ def main():
     y_val_gpu = dataloader["y_val"].to(device).transpose(1, 3)[:, 0, :, :]
     xadj_val_gpu = dataloader["xadj_val"].to(device)
 
-    model = FROST(
+    model = FReSCo(
         num_nodes=args.num_nodes,
         dyn_dim=args.dyn_dim,
         seq_x=args.seq_x,

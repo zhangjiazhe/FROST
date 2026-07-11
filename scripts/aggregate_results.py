@@ -6,7 +6,7 @@ import numpy as np
 
 
 SEEDS = [42, 123, 2026, 0, 999]
-MODEL_NAME = "FROST"
+MODEL_NAME = "FReSCo"
 
 
 def calc_stats(values, decimals=6):
@@ -33,7 +33,7 @@ def aggregate_metrics(results_dir="./results"):
 
     print(f"Reading {len(SEEDS)} seed result files from {results_dir}...")
     for seed in SEEDS:
-        file_path = os.path.join(results_dir, f"frost_eval_seed{seed}.json")
+        file_path = os.path.join(results_dir, f"fresco_eval_seed{seed}.json")
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"Missing seed result: {file_path}")
 
@@ -81,7 +81,7 @@ def aggregate_metrics(results_dir="./results"):
     }
 
     os.makedirs(results_dir, exist_ok=True)
-    out_file = os.path.join(results_dir, "frost_aggregated_final.json")
+    out_file = os.path.join(results_dir, "fresco_aggregated_final.json")
     with open(out_file, "w") as f:
         json.dump(report, f, indent=4)
 
@@ -100,5 +100,5 @@ def aggregate_metrics(results_dir="./results"):
 
 
 if __name__ == "__main__":
-    result_dir = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("FROST_RESULT_DIR", "./results")
+    result_dir = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("FRESCO_RESULT_DIR", "./results")
     aggregate_metrics(result_dir)
